@@ -2,25 +2,10 @@
   "meta": {
     "title": "Job & Internship Tasks",
     "owner": "Dhiraj Dahale",
-    "updated": "30 Dec, 1:55 PM IST",
+    "updated": "30 Dec, 8:00 PM IST",
     "note": "Edit this file to change the dashboard. A task with status \"done\" moves to the Completed tab."
   },
   "tasks": [
-    {
-      "id": "deepthought-step2",
-      "title": "DeepThought",
-      "role": "Data Analytics Internship (WFH, part-time) — step 2: mindmap and video",
-      "deadline": "2026-12-31T08:55:00+05:30",
-      "priority": 1,
-      "status": "pending",
-      "steps": [
-        { "text": "Pack is delivered", "done": true },
-        { "text": "Build the step 2 mindmap", "done": false },
-        { "text": "Record the step 2 video", "done": false },
-        { "text": "Submit both before the 8:55 AM deadline", "done": false }
-      ],
-      "note": "Pay: Rs 15,000-20,000/month. Deadline is tomorrow morning."
-    },
     {
       "id": "aarveta-practical",
       "title": "Aarveta",
@@ -37,7 +22,7 @@
       "links": [
         { "label": "Assessment portal", "url": "https://interview.aarveta.com" }
       ],
-      "note": "Technical exam passed with 100%. Candidate ID AAR-DEV-B811F40E. Pay: Rs 4-7 LPA."
+      "note": "Technical exam passed with 100%. The Naukri \"online exam\" mail on 30 Dec is a duplicate of the stage you already passed. Still blocked on the CallGuard username. Pay: Rs 4-7 LPA."
     },
     {
       "id": "lexatron-step2",
@@ -47,15 +32,16 @@
       "priority": 1,
       "status": "pending",
       "steps": [
-        { "text": "Proposal PDF is ready", "done": true },
-        { "text": "Sign in at lexatronindia.com/login (6-digit code to your email)", "done": false },
-        { "text": "Upload the proposal PDF", "done": false },
+        { "text": "Proposal built and delivered: Sunwai, Theme 1 Access to Justice, 6 pages", "done": true },
+        { "text": "Get Vaibhav's sign-off on the legal framing and the name", "done": false },
+        { "text": "Check the branch field (it says Computer Engineering, your degree is IT)", "done": false },
+        { "text": "Sign in at lexatronindia.com/login and upload the PDF", "done": false },
         { "text": "Check the submission shows as received", "done": false }
       ],
       "links": [
         { "label": "Participant login", "url": "https://lexatronindia.com/login" }
       ],
-      "note": "Registration ID LX27-ZJPT97."
+      "note": "Registration LX27-ZJPT97. Shortlist 12 Jan, jury 20 Jan, conclave 30 Jan."
     },
     {
       "id": "skg-round2",
@@ -78,15 +64,15 @@
     {
       "id": "halluminate-fellowship",
       "title": "Halluminate",
-      "role": "Fellowship application",
+      "role": "Research Fellowship 2027",
       "deadline": "2027-01-01T23:59:00+05:30",
       "priority": 1,
       "status": "pending",
       "steps": [
-        { "text": "Answer the six questions they sent", "done": false },
-        { "text": "Submit the application before it closes", "done": false }
+        { "text": "Answer the six decisions sent on 30 Dec (each has a suggested pick)", "done": false },
+        { "text": "Submit the proposal and timeline before it closes", "done": false }
       ],
-      "note": "Closes 1 Jan. It is waiting on your six answers."
+      "note": "Closes 1 Jan. Proposal up to 3 pages plus references, timeline appendix, two 350-word answers, resource estimate USD 40,000-80,000."
     },
     {
       "id": "eduskills-cohort22",
@@ -120,15 +106,33 @@
       "id": "sure-interview",
       "title": "Sure (Vittancial Technovations)",
       "role": "Product Engineer Intern — interview 6 Jan",
-      "timing": "Interview on 6 Jan",
+      "timing": "Wed 6 Jan 2027, 11:00 AM to 12:30 PM",
       "priority": 1,
-      "chip": "6 Jan",
+      "chip": "6 Jan, 11 AM",
       "status": "pending",
       "steps": [
-        { "text": "Pick a solution direction for the interview task", "done": false },
-        { "text": "Prepare the walkthrough for the 6 Jan interview", "done": false }
+        { "text": "Pick a solution direction for the credit-score task", "done": false },
+        { "text": "Have the solution ready to walk through", "done": false },
+        { "text": "Reach The Playce Millennium, Mulund West, by 11 AM", "done": false }
       ],
-      "note": "Pay: Rs 20,000/month, Rs 10 LPA on conversion."
+      "note": "Aptitude and technical tests come first, in person, pen and notebook. Pay: Rs 20,000/month, Rs 10 LPA on conversion."
+    },
+    {
+      "id": "thinkitive-devops",
+      "title": "Thinkitive Technologies",
+      "role": "DevOps Engineer / Compliance Engineer — Baner, Pune",
+      "priority": 1,
+      "chip": "Google sign-in needed",
+      "status": "pending",
+      "steps": [
+        { "text": "Tailored DevOps resume is ready", "done": true },
+        { "text": "Open the form while signed in to dhirajdhale96@gmail.com", "done": false },
+        { "text": "Answer the questions and submit", "done": false }
+      ],
+      "links": [
+        { "label": "Application form", "url": "https://docs.google.com/forms/d/e/1FAIpQLSdwXRSGgWlaWOOHi7p4iyU23L6e3mwElGBp-nAiHwKnSVzgvw/viewform" }
+      ],
+      "note": "0-1 years, work from office, 2027 batch invited. Pay: not stated. The form sits behind a Google sign-in, so the submit is yours."
     },
     {
       "id": "accenture-cse",
@@ -243,7 +247,18 @@
         { "text": "Decide: do the admission challenge or drop it", "done": false },
         { "text": "If doing it, work through the challenge and submit", "done": false }
       ],
-      "note": "Pay: not stated."
+      "note": "Your own code, no AI help. Pay: not stated."
+    },
+    {
+      "id": "deepkore-mern",
+      "title": "Deepkore",
+      "role": "Full Stack Engineer (MERN), Chennai on-site — application submitted",
+      "status": "done",
+      "doneOn": "30 Dec 2026",
+      "steps": [
+        { "text": "Application submitted on 30 Dec at 18:21", "done": true }
+      ],
+      "note": "0-1 years, freshers welcome. Pay: not stated."
     },
     {
       "id": "predflow-application",
@@ -255,6 +270,17 @@
         { "text": "Application submitted on 30 Dec", "done": true }
       ],
       "note": "Pay: Rs 15,000/month, Rs 4 LPA on conversion."
+    },
+    {
+      "id": "deepthought-step2",
+      "title": "DeepThought",
+      "role": "Data Analytics Internship — dropped",
+      "status": "done",
+      "doneOn": "30 Dec 2026",
+      "steps": [
+        { "text": "Dropped on 30 Dec: they already had a lot of candidates", "done": true }
+      ],
+      "note": "No longer pursuing. Pay was Rs 15,000-20,000/month."
     }
   ],
   "roles": [
@@ -289,6 +315,14 @@
       "pay": "Rs 6,000-15,000/month",
       "payNote": "",
       "status": "Round 2 form"
+    },
+    {
+      "company": "Thinkitive Technologies",
+      "role": "DevOps Engineer / Compliance Engineer, Baner, Pune",
+      "type": "Full-time",
+      "pay": "Not stated",
+      "payNote": "0-1 years, work from office",
+      "status": "Form needs your Google sign-in"
     },
     {
       "company": "Infosys",
@@ -352,7 +386,7 @@
       "type": "Internship",
       "pay": "Rs 20,000/month",
       "payNote": "Rs 10 LPA on conversion",
-      "status": "Interview 6 Jan"
+      "status": "Interview 6 Jan, 11:00 AM, Mulund West"
     },
     {
       "company": "HENNGE",
@@ -371,12 +405,12 @@
       "status": "Proposal upload due 31 Dec, 11:59 PM"
     },
     {
-      "company": "DeepThought CultureTech Ventures",
-      "role": "Data Analytics Internship (WFH, part-time, 3 months)",
-      "type": "Internship",
-      "pay": "Rs 15,000-20,000/month",
-      "payNote": "",
-      "status": "Step 2 mindmap and video, due 31 Dec, 8:55 AM"
+      "company": "Deepkore",
+      "role": "Full Stack Engineer (MERN), Chennai on-site",
+      "type": "Full-time",
+      "pay": "Not stated",
+      "payNote": "0-1 years",
+      "status": "Applied 30 Dec"
     },
     {
       "company": "Predflow",
@@ -388,7 +422,7 @@
     },
     {
       "company": "Halluminate",
-      "role": "Fellowship",
+      "role": "Research Fellowship 2027",
       "type": "Fellowship",
       "pay": "Not stated",
       "payNote": "",
