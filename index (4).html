@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+<title>Job Dashboard</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#101419; --muted:#5c6674; --line:#e2e6ec;
+    --accent:#1f5fd0; --chip:#eef2f8; --chiptx:#39465a;
+    --urgent:#b3261e; --urgent-bg:#fdecea;
+    --soon:#8a5300; --soon-bg:#fff3df;
+    --ok:#17663f; --ok-bg:#e6f4ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1216; --card:#171b21; --ink:#eef1f5; --muted:#9aa5b4; --line:#272d36;
+      --accent:#7aa7ff; --chip:#212831; --chiptx:#c3ccda;
+      --urgent:#ff9d94; --urgent-bg:#3a1c1a;
+      --soon:#ffcf8a; --soon-bg:#3a2c14;
+      --ok:#8ee0b0; --ok-bg:#12301f;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    position:sticky; top:0; z-index:20; background:var(--bg);
+    padding:14px 16px 0; border-bottom:1px solid var(--line);
+  }
+  .head{max-width:720px;margin:0 auto}
+  h1{font-size:19px;margin:0;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:12.5px;margin:3px 0 10px}
+  .tabs{display:flex;gap:6px;padding-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:1 0 auto; min-height:42px; padding:9px 11px; border-radius:999px;
+    border:1px solid var(--line); background:var(--card); color:var(--muted);
+    font-size:13.5px; font-weight:600; white-space:nowrap; cursor:pointer;
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  main{padding:14px 16px 48px;max-width:720px;margin:0 auto}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px; margin-bottom:12px;
+  }
+  .card.overdue{border-color:var(--urgent)}
+  .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .titles{min-width:0}
+  h2{font-size:16.5px;margin:0;letter-spacing:-.1px}
+  .role{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+  .chip{
+    border-radius:999px; padding:5px 10px; font-size:12px; font-weight:700;
+    background:var(--chip); color:var(--chiptx); white-space:nowrap; flex:0 0 auto;
+  }
+  .chip.urgent{background:var(--urgent-bg);color:var(--urgent)}
+  .chip.soon{background:var(--soon-bg);color:var(--soon)}
+  .chip.ok{background:var(--ok-bg);color:var(--ok)}
+  .when{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .when b{color:var(--ink);font-weight:600}
+  .left{font-size:13px;color:var(--muted);margin:8px 0 0;font-weight:600}
+  ul.steps{list-style:none;margin:6px 0 0;padding:0}
+  li.step{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+  li.step:first-child{border-top:0}
+  li.step input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+  li.step span{font-size:15px}
+  li.step.done span{color:var(--muted);text-decoration:line-through}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  a.link{
+    display:inline-block; padding:10px 13px; border-radius:11px; background:var(--chip);
+    color:var(--accent); text-decoration:none; font-size:14px; font-weight:600; border:1px solid var(--line);
+  }
+  .note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+  .btn{
+    width:100%; margin-top:12px; min-height:46px; padding:12px; border-radius:12px;
+    border:1px solid var(--line); background:transparent; color:var(--ink);
+    font-size:15px; font-weight:600; cursor:pointer;
+  }
+  .btn.good{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+  .empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:15px}
+  .pay{font-size:16px;font-weight:700;margin:10px 0 0}
+  .pay small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:2px}
+  .kv{font-size:14px;color:var(--muted);margin:6px 0 0}
+  .kv b{color:var(--ink);font-weight:600}
+  footer{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+  .err{background:var(--urgent-bg);color:var(--urgent);padding:14px;border-radius:12px;font-size:14px}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <h1 id="h1">Job &amp; Internship Tasks</h1>
+    <div class="sub" id="sub">Loading…</div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-pending" aria-selected="true" data-view="pending">Pending</button>
+      <button class="tab" role="tab" id="tab-completed" aria-selected="false" data-view="completed">Completed</button>
+      <button class="tab" role="tab" id="tab-roles" aria-selected="false" data-view="roles">Roles &amp; Pay</button>
+    </div>
+  </div>
+</header>
+<main id="main"><div class="empty">Loading…</div></main>
+<footer id="footer"></footer>
+
+<script>
+(function(){
+  "use strict";
+  var DATA_URL = "data.json";
+  var LS_KEY = "jobdash.v1";
+  var TZ = "Asia/Kolkata";
+  var data = null;
+  var view = "pending";
+  var store = loadStore();
+
+  function loadStore(){
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function saveStore(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch(e){}
+  }
+  function stepState(id, i, fallback){
+    var k = id + ":" + i;
+    if (store.steps && Object.prototype.hasOwnProperty.call(store.steps, k)) return !!store.steps[k];
+    return !!fallback;
+  }
+  function setStep(id, i, val){
+    store.steps = store.steps || {};
+    store.steps[id + ":" + i] = !!val;
+    saveStore();
+  }
+  function taskDone(t){
+    if (store.status && Object.prototype.hasOwnProperty.call(store.status, t.id)) return store.status[t.id] === "done";
+    return t.status === "done";
+  }
+  function setTaskDone(t, val){
+    store.status = store.status || {};
+    store.status[t.id] = val ? "done" : "pending";
+    if (val) store.doneAt = store.doneAt || {}, store.doneAt[t.id] = new Date().toISOString();
+    saveStore();
+  }
+
+  function fmtDeadline(iso){
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    try {
+      return new Intl.DateTimeFormat("en-IN", {
+        timeZone: TZ, day:"numeric", month:"short", hour:"numeric", minute:"2-digit", hour12:true
+      }).format(d).replace(/\b(am|pm)\b/i, function(m){ return m.toUpperCase(); }) + " IST";
+    } catch(e){ return d.toString(); }
+  }
+  function dayLabel(iso){
+    var d = new Date(iso); if (isNaN(d)) return "";
+    var now = new Date();
+    var k = function(x){ return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(x); };
+    if (k(d) === k(now)) return "Today";
+    var t = new Date(now.getTime() + 86400000);
+    if (k(d) === k(t)) return "Tomorrow";
+    return "";
+  }
+  function relTime(iso){
+    var d = new Date(iso); if (isNaN(d)) return "";
+    var diff = d.getTime() - Date.now();
+    var abs = Math.abs(diff);
+    var mins = Math.round(abs/60000);
+    var txt;
+    if (mins < 60) txt = mins + "m";
+    else if (mins < 1440) { var h = Math.floor(mins/60), m = mins%60; txt = h + "h" + (m ? " " + m + "m" : ""); }
+    else { var dd = Math.floor(mins/1440), hh = Math.floor((mins%1440)/60); txt = dd + "d" + (hh ? " " + hh + "h" : ""); }
+    return diff < 0 ? "overdue by " + txt : "in " + txt;
+  }
+  function urgency(t){
+    if (!t.deadline) return "normal";
+    var diff = new Date(t.deadline).getTime() - Date.now();
+    if (isNaN(diff)) return "normal";
+    if (diff < 0) return "urgent";
+    if (diff < 36*3600*1000) return "urgent";
+    if (diff < 4*86400000) return "soon";
+    return "normal";
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function safeUrl(u){
+    return /^https?:\/\//i.test(u || "") ? u : "#";
+  }
+
+  function sorted(list){
+    return list.slice().sort(function(a,b){
+      var da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
+      var db = b.deadline ? new Date(b.deadline).getTime() : Infinity;
+      if (da !== db) return da - db;
+      var pa = a.priority || 3, pb = b.priority || 3;
+      return pa - pb;
+    });
+  }
+
+  function taskCard(t){
+    var done = taskDone(t);
+    var steps = t.steps || [];
+    var left = steps.filter(function(s,i){ return !stepState(t.id, i, s.done); }).length;
+    var u = urgency(t);
+    var when = "";
+    if (t.deadline){
+      when = '<div class="when">Due <b>' + esc(fmtDeadline(t.deadline)) + '</b>' +
+             (dayLabel(t.deadline) ? " · " + dayLabel(t.deadline) : "") +
+             " · " + esc(relTime(t.deadline)) + '</div>';
+    } else if (t.opens) {
+      when = '<div class="when">Opens <b>' + esc(t.opens) + '</b>' + (t.timing ? " · " + esc(t.timing) : "") + '</div>';
+    } else if (t.timing) {
+      when = '<div class="when">' + esc(t.timing) + '</div>';
+    }
+    var chip = "";
+    if (t.chip) chip = '<span class="chip ' + (t.chipClass || u) + '">' + esc(t.chip) + '</span>';
+    else if (t.deadline) chip = '<span class="chip ' + u + '">' + esc(relTime(t.deadline)) + '</span>';
+
+    var stepsHtml = "";
+    if (steps.length){
+      stepsHtml = '<ul class="steps">' + steps.map(function(s,i){
+        var sd = stepState(t.id, i, s.done);
+        return '<li class="step' + (sd ? " done" : "") + '">' +
+          '<input type="checkbox" data-task="' + esc(t.id) + '" data-step="' + i + '"' + (sd ? " checked" : "") + ' aria-label="' + esc(s.text) + '">' +
+          '<span>' + esc(s.text) + '</span></li>';
+      }).join("") + '</ul>';
+    }
+    var linksHtml = "";
+    if (t.links && t.links.length){
+      linksHtml = '<div class="links">' + t.links.map(function(l){
+        return '<a class="link" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+      }).join("") + '</div>';
+    }
+    var leftHtml = steps.length ? '<div class="left">' + (left === 0 ? "All steps ticked" : left + " of " + steps.length + " steps left") + '</div>' : "";
+    var noteHtml = t.note ? '<p class="note">' + esc(t.note) + '</p>' : "";
+    var btn = done
+      ? '<button class="btn good" data-undo="' + esc(t.id) + '">Completed · tap to undo</button>'
+      : '<button class="btn" data-done="' + esc(t.id) + '">Mark complete</button>';
+
+    return '<article class="card' + (u === "urgent" && !done ? " overdue" : "") + '">' +
+      '<div class="row"><div class="titles"><h2>' + esc(t.title) + '</h2>' +
+      (t.role ? '<p class="role">' + esc(t.role) + '</p>' : "") + '</div>' + chip + '</div>' +
+      when + leftHtml + stepsHtml + linksHtml + noteHtml + btn + '</article>';
+  }
+
+  function roleCard(r){
+    var pay = r.pay || "Not stated";
+    return '<article class="card">' +
+      '<div class="row"><div class="titles"><h2>' + esc(r.company) + '</h2>' +
+      '<p class="role">' + esc(r.role) + '</p></div>' +
+      (r.type ? '<span class="chip">' + esc(r.type) + '</span>' : "") + '</div>' +
+      '<p class="pay">' + esc(pay) + (r.payNote ? '<small>' + esc(r.payNote) + '</small>' : "") + '</p>' +
+      (r.status ? '<p class="kv">Status: <b>' + esc(r.status) + '</b></p>' : "") +
+      (r.links && r.links.length ? '<div class="links">' + r.links.map(function(l){
+        return '<a class="link" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+      }).join("") + '</div>' : "") +
+      '</article>';
+  }
+
+  function render(){
+    var main = document.getElementById("main");
+    var pending = sorted((data.tasks || []).filter(function(t){ return !taskDone(t); }));
+    var completed = (data.tasks || []).filter(function(t){ return taskDone(t); });
+    var roles = data.roles || [];
+
+    document.getElementById("tab-pending").textContent = "Pending " + pending.length;
+    document.getElementById("tab-completed").textContent = "Completed " + completed.length;
+    document.getElementById("tab-roles").textContent = "Roles " + roles.length;
+
+    if (view === "pending"){
+      main.innerHTML = pending.length ? pending.map(taskCard).join("")
+        : '<div class="empty">Nothing pending. Everything is done.</div>';
+    } else if (view === "completed"){
+      main.innerHTML = completed.length
+        ? completed.map(function(t){
+            var d = (store.doneAt && store.doneAt[t.id]) ? new Date(store.doneAt[t.id]) : null;
+            var stamp = d ? '<p class="note">Marked complete ' + esc(fmtDeadline(d.toISOString())) + '</p>'
+                          : (t.doneOn ? '<p class="note">Completed ' + esc(t.doneOn) + '</p>' : "");
+            return taskCard(t).replace("</article>", stamp + "</article>");
+          }).join("")
+        : '<div class="empty">Nothing here yet. Tap “Mark complete” on a task and it moves here.</div>';
+    } else {
+      main.innerHTML = roles.length ? roles.map(roleCard).join("")
+        : '<div class="empty">No role details in data.json yet.</div>';
+    }
+  }
+
+  function bind(){
+    document.querySelectorAll(".tab").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        view = btn.getAttribute("data-view");
+        document.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        render();
+        window.scrollTo({top:0, behavior:"instant"});
+      });
+    });
+    document.getElementById("main").addEventListener("click", function(ev){
+      var el = ev.target;
+      if (el.matches("[data-done]")){
+        var id = el.getAttribute("data-done");
+        var t = (data.tasks || []).filter(function(x){ return x.id === id; })[0];
+        if (t) { setTaskDone(t, true); render(); }
+      } else if (el.matches("[data-undo]")){
+        var id2 = el.getAttribute("data-undo");
+        var t2 = (data.tasks || []).filter(function(x){ return x.id === id2; })[0];
+        if (t2) { setTaskDone(t2, false); render(); }
+      }
+    });
+    document.getElementById("main").addEventListener("change", function(ev){
+      var el = ev.target;
+      if (el.matches("input[type=checkbox][data-task]")){
+        setStep(el.getAttribute("data-task"), Number(el.getAttribute("data-step")), el.checked);
+        var card = el.closest(".card");
+        el.closest("li").classList.toggle("done", el.checked);
+        var id = el.getAttribute("data-task");
+        var t = (data.tasks || []).filter(function(x){ return x.id === id; })[0];
+        if (t && card){
+          var left = (t.steps||[]).filter(function(s,i){ return !stepState(t.id,i,s.done); }).length;
+          var l = card.querySelector(".left");
+          if (l) l.textContent = left === 0 ? "All steps ticked" : left + " of " + t.steps.length + " steps left";
+        }
+      }
+    });
+  }
+
+  function boot(){
+    fetch(DATA_URL + "?v=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(json){
+        data = json;
+        var sub = document.getElementById("sub");
+        var parts = [];
+        if (data.meta && data.meta.updated) parts.push("Updated " + data.meta.updated);
+        if (data.meta && data.meta.owner) parts.push(data.meta.owner);
+        sub.textContent = parts.join(" · ") || "Your job and internship tasks";
+        if (data.meta && data.meta.title) { document.getElementById("h1").textContent = data.meta.title; document.title = data.meta.title; }
+        document.getElementById("footer").innerHTML =
+          '<p>Everything here is driven by <a href="data.json">data.json</a>. Edit that one file to change the list; the page updates on reload.</p>' +
+          '<p class="hint">Ticks and “Mark complete” are saved on this device. Change <b>status</b> in data.json for a permanent change.</p>';
+        bind();
+        render();
+      })
+      .catch(function(err){
+        document.getElementById("main").innerHTML =
+          '<div class="err">Could not load data.json (' + esc(err.message) + '). Open this page over its https link, not as a local file.</div>';
+        document.getElementById("sub").textContent = "Data file not loaded";
+      });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
