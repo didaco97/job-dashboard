@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Job & Internship Tasks",
+    "owner": "Dhiraj Dahale",
+    "updated": "30 Dec, 1:55 PM IST",
+    "note": "Edit this file to change the dashboard. A task with status \"done\" moves to the Completed tab."
+  },
+  "tasks": [
+    {
+      "id": "deepthought-step2",
+      "title": "DeepThought",
+      "role": "Data Analytics Internship (WFH, part-time) — step 2: mindmap and video",
+      "deadline": "2026-12-31T08:55:00+05:30",
+      "priority": 1,
+      "status": "pending",
+      "steps": [
+        { "text": "Pack is delivered", "done": true },
+        { "text": "Build the step 2 mindmap", "done": false },
+        { "text": "Record the step 2 video", "done": false },
+        { "text": "Submit both before the 8:55 AM deadline", "done": false }
+      ],
+      "note": "Pay: Rs 15,000-20,000/month. Deadline is tomorrow morning."
+    },
+    {
+      "id": "aarveta-practical",
+      "title": "Aarveta",
+      "role": "Software Development Engineer — practical assessment",
+      "deadline": "2026-12-31T20:33:00+05:30",
+      "priority": 1,
+      "status": "pending",
+      "steps": [
+        { "text": "Sign in to the assessment portal (interview.aarveta.com)", "done": false },
+        { "text": "Get the CallGuard username from their portal", "done": false },
+        { "text": "Read the code before submitting", "done": false },
+        { "text": "Submit the practical", "done": false }
+      ],
+      "links": [
+        { "label": "Assessment portal", "url": "https://interview.aarveta.com" }
+      ],
+      "note": "Technical exam passed with 100%. Candidate ID AAR-DEV-B811F40E. Pay: Rs 4-7 LPA."
+    },
+    {
+      "id": "lexatron-step2",
+      "title": "LEXATRON INDIA 2027",
+      "role": "Challenge — step 2 proposal upload",
+      "deadline": "2026-12-31T23:59:00+05:30",
+      "priority": 1,
+      "status": "pending",
+      "steps": [
+        { "text": "Proposal PDF is ready", "done": true },
+        { "text": "Sign in at lexatronindia.com/login (6-digit code to your email)", "done": false },
+        { "text": "Upload the proposal PDF", "done": false },
+        { "text": "Check the submission shows as received", "done": false }
+      ],
+      "links": [
+        { "label": "Participant login", "url": "https://lexatronindia.com/login" }
+      ],
+      "note": "Registration ID LX27-ZJPT97."
+    },
+    {
+      "id": "skg-round2",
+      "title": "SKG Real Estate Developers",
+      "role": "AI Product Development Intern — Round 2",
+      "timing": "Last chance around New Year",
+      "priority": 1,
+      "chip": "New Year window",
+      "status": "pending",
+      "steps": [
+        { "text": "Open the 5-page Google Form", "done": false },
+        { "text": "Record the 2-minute intro video", "done": false },
+        { "text": "Fill all 5 pages and submit", "done": false }
+      ],
+      "links": [
+        { "label": "Round 2 Google Form", "url": "https://forms.gle/1puFVw6K365htYeL8" }
+      ],
+      "note": "Pay: Rs 6,000-15,000/month."
+    },
+    {
+      "id": "halluminate-fellowship",
+      "title": "Halluminate",
+      "role": "Fellowship application",
+      "deadline": "2027-01-01T23:59:00+05:30",
+      "priority": 1,
+      "status": "pending",
+      "steps": [
+        { "text": "Answer the six questions they sent", "done": false },
+        { "text": "Submit the application before it closes", "done": false }
+      ],
+      "note": "Closes 1 Jan. It is waiting on your six answers."
+    },
+    {
+      "id": "eduskills-cohort22",
+      "title": "EduSkills",
+      "role": "Virtual internship — Cohort 22",
+      "opens": "1 Jan 2027",
+      "priority": 1,
+      "chip": "Opens 1 Jan",
+      "status": "pending",
+      "steps": [
+        { "text": "Finish the pending activities in the current virtual internship", "done": false },
+        { "text": "Start Cohort 22 when it opens on 1 Jan", "done": false }
+      ],
+      "note": "Pay: not stated."
+    },
+    {
+      "id": "bny-associate",
+      "title": "BNY",
+      "role": "Associate, Full-Stack Engineer — finish the application",
+      "priority": 1,
+      "chip": "Half-filled",
+      "status": "pending",
+      "steps": [
+        { "text": "Open the saved partial application from the BNY reminder email (27 Dec)", "done": false },
+        { "text": "Finish the remaining sections", "done": false },
+        { "text": "Submit before the 30-day partial-application window runs out", "done": false }
+      ],
+      "note": "BNY emailed twice: 24 Dec and 27 Dec. Pay: not stated."
+    },
+    {
+      "id": "sure-interview",
+      "title": "Sure (Vittancial Technovations)",
+      "role": "Product Engineer Intern — interview 6 Jan",
+      "timing": "Interview on 6 Jan",
+      "priority": 1,
+      "chip": "6 Jan",
+      "status": "pending",
+      "steps": [
+        { "text": "Pick a solution direction for the interview task", "done": false },
+        { "text": "Prepare the walkthrough for the 6 Jan interview", "done": false }
+      ],
+      "note": "Pay: Rs 20,000/month, Rs 10 LPA on conversion."
+    },
+    {
+      "id": "accenture-cse",
+      "title": "Accenture",
+      "role": "Custom Software Engineer — parked at the PAN step",
+      "priority": 2,
+      "chip": "At PAN step",
+      "status": "pending",
+      "steps": [
+        { "text": "Sign in to MyCareer (account already created, resume uploaded)", "done": true },
+        { "text": "Enter your PAN at the step 2 identity check", "done": false },
+        { "text": "Finish and submit the application", "done": false }
+      ],
+      "links": [
+        { "label": "MyCareer Accenture", "url": "https://mycareer.accenture.com" }
+      ],
+      "note": "Pay: not stated."
+    },
+    {
+      "id": "secfix-video",
+      "title": "Secfix",
+      "role": "Backend Engineer (GTM), remote India — intro video",
+      "priority": 2,
+      "chip": "Video needed",
+      "status": "pending",
+      "steps": [
+        { "text": "Record a 1 to 1.5 minute video on a skill you learned in the last six months", "done": false },
+        { "text": "Upload it with the application", "done": false }
+      ],
+      "note": "Pay: USD 20,000-32,000/year."
+    },
+    {
+      "id": "infosys-register",
+      "title": "Infosys",
+      "role": "Off-campus registration",
+      "priority": 2,
+      "chip": "Registration",
+      "status": "pending",
+      "steps": [
+        { "text": "Register at career.infosys.com/register", "done": false },
+        { "text": "Complete the profile and keep the login handy", "done": false }
+      ],
+      "links": [
+        { "label": "Infosys registration", "url": "https://career.infosys.com/register" }
+      ],
+      "note": "Pay: not stated."
+    },
+    {
+      "id": "johnson-controls",
+      "title": "Johnson Controls",
+      "role": "Intern (WD30288911), Pune / Bangalore",
+      "priority": 2,
+      "chip": "Application",
+      "status": "pending",
+      "steps": [
+        { "text": "Open the posting and apply for WD30288911", "done": false }
+      ],
+      "links": [
+        { "label": "Job WD30288911", "url": "https://jobs.johnsoncontrols.com/job/WD30288911" }
+      ],
+      "note": "Pay: not stated on the posting."
+    },
+    {
+      "id": "satyukt-fullstack",
+      "title": "Satyukt Analytics",
+      "role": "Full Stack — Google Form behind a sign-in",
+      "priority": 2,
+      "chip": "Sign-in needed",
+      "status": "pending",
+      "steps": [
+        { "text": "Sign in with the Google account the form expects", "done": false },
+        { "text": "Fill the Full Stack application form", "done": false },
+        { "text": "Submit", "done": false }
+      ],
+      "note": "Pay: not stated."
+    },
+    {
+      "id": "greendzine-pdt",
+      "title": "Greendzine Technologies",
+      "role": "Product Development Trainee",
+      "priority": 2,
+      "chip": "Photo needed",
+      "status": "pending",
+      "steps": [
+        { "text": "Pick and upload your photo", "done": false },
+        { "text": "Submit the application", "done": false }
+      ],
+      "note": "Pay: Rs 25,000 (period not stated in the tracker)."
+    },
+    {
+      "id": "fouress-synergy",
+      "title": "Fouress Synergy",
+      "role": "Application form",
+      "priority": 3,
+      "chip": "ID needed",
+      "status": "pending",
+      "steps": [
+        { "text": "Choose the ID type", "done": false },
+        { "text": "Enter the ID number", "done": false },
+        { "text": "Submit", "done": false }
+      ],
+      "note": "Pay: not stated."
+    },
+    {
+      "id": "hennge-challenge",
+      "title": "HENNGE",
+      "role": "Admission challenge",
+      "priority": 3,
+      "chip": "Do it or drop it",
+      "status": "pending",
+      "steps": [
+        { "text": "Decide: do the admission challenge or drop it", "done": false },
+        { "text": "If doing it, work through the challenge and submit", "done": false }
+      ],
+      "note": "Pay: not stated."
+    },
+    {
+      "id": "predflow-application",
+      "title": "Predflow",
+      "role": "AI Engineer Intern — application submitted",
+      "status": "done",
+      "doneOn": "30 Dec 2026",
+      "steps": [
+        { "text": "Application submitted on 30 Dec", "done": true }
+      ],
+      "note": "Pay: Rs 15,000/month, Rs 4 LPA on conversion."
+    }
+  ],
+  "roles": [
+    {
+      "company": "Aarveta",
+      "role": "Software Development Engineer",
+      "type": "Full-time",
+      "pay": "Rs 4-7 LPA",
+      "payNote": "Pune, hybrid",
+      "status": "Practical assessment due 31 Dec, 8:33 PM"
+    },
+    {
+      "company": "BNY",
+      "role": "Associate, Full-Stack Engineer",
+      "type": "Full-time",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Application half-filled"
+    },
+    {
+      "company": "EduSkills",
+      "role": "Virtual internship, Cohort 22",
+      "type": "Internship",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Cohort 22 opens 1 Jan"
+    },
+    {
+      "company": "SKG Real Estate Developers LLP",
+      "role": "AI Product Development Intern",
+      "type": "Internship",
+      "pay": "Rs 6,000-15,000/month",
+      "payNote": "",
+      "status": "Round 2 form"
+    },
+    {
+      "company": "Infosys",
+      "role": "Off-campus registration",
+      "type": "Fresher",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Registration open"
+    },
+    {
+      "company": "Johnson Controls",
+      "role": "Intern (WD30288911), Pune / Bangalore",
+      "type": "Internship",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Posting open"
+    },
+    {
+      "company": "Satyukt Analytics",
+      "role": "Full Stack",
+      "type": "Role",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Google Form behind a sign-in"
+    },
+    {
+      "company": "Greendzine Technologies Pvt Ltd",
+      "role": "Internship — Product Development",
+      "type": "Internship",
+      "pay": "Rs 25,000",
+      "payNote": "Tracker entry; whether monthly or total is not stated",
+      "status": "Needs photo upload"
+    },
+    {
+      "company": "Fouress Synergy",
+      "role": "Role not stated in the form",
+      "type": "Role",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Needs ID type and number"
+    },
+    {
+      "company": "Accenture",
+      "role": "Custom Software Engineer (New Associate)",
+      "type": "Full-time",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Parked at the PAN step"
+    },
+    {
+      "company": "Secfix",
+      "role": "Backend Engineer (GTM), remote India",
+      "type": "Full-time",
+      "pay": "USD 20,000-32,000/year",
+      "payNote": "",
+      "status": "Needs a 1 to 1.5 minute video"
+    },
+    {
+      "company": "Sure (Vittancial Technovations)",
+      "role": "Product Engineer Intern",
+      "type": "Internship",
+      "pay": "Rs 20,000/month",
+      "payNote": "Rs 10 LPA on conversion",
+      "status": "Interview 6 Jan"
+    },
+    {
+      "company": "HENNGE",
+      "role": "Admission challenge",
+      "type": "Internship",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Do it or drop it"
+    },
+    {
+      "company": "LEXATRON INDIA 2027",
+      "role": "Challenge — step 2 proposal",
+      "type": "Competition",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Proposal upload due 31 Dec, 11:59 PM"
+    },
+    {
+      "company": "DeepThought CultureTech Ventures",
+      "role": "Data Analytics Internship (WFH, part-time, 3 months)",
+      "type": "Internship",
+      "pay": "Rs 15,000-20,000/month",
+      "payNote": "",
+      "status": "Step 2 mindmap and video, due 31 Dec, 8:55 AM"
+    },
+    {
+      "company": "Predflow",
+      "role": "AI Engineer Intern",
+      "type": "Internship",
+      "pay": "Rs 15,000/month",
+      "payNote": "Rs 4 LPA on conversion",
+      "status": "Applied 30 Dec"
+    },
+    {
+      "company": "Halluminate",
+      "role": "Fellowship",
+      "type": "Fellowship",
+      "pay": "Not stated",
+      "payNote": "",
+      "status": "Closes 1 Jan"
+    }
+  ]
+}
